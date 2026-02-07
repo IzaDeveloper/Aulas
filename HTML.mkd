@@ -1,0 +1,292 @@
+# 📘 HTML — Conteúdo
+
+## 📄 Estrutura básica do HTML
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Document</title>
+</head>
+<body>
+    <!-- conteúdo -->
+</body>
+</html>
+```
+### Estrutura do documento
+- `<!DOCTYPE html>` Indica a versão do HTML que está sendo usada e é sempre a primeira linha de código.
+- `HTML`: É o elemento raiz da página e engloba todos os outros elementos. Deve conter o idioma padrão (lang) da página.
+- `head`: Contém informações sobre a página, como o título (title) e as meta tags. Não é exibido na própria página, mas é importante para SEO.
+- `body`: Contém o conteúdo da página, incluindo texto, imagens, links, formulários, scripts e muito mais.
+
+## 🧩 Tags HTML específicas (semânticas)
+- Essas tags dão **significado ao conteúdo**, ajudando na **acessibilidade**, **SEO** e **organização do código**.
+
+- `<header>` → cabeçalho da página ou de uma seção  
+- `<footer>` → rodapé da página ou de uma seção  chrome
+- `<main>` → conteúdo principal (⚠️ Deve existir **apenas um `<main>` por página**)
+- `<section>` → agrupa conteúdos relacionados  
+- `<article>` → conteúdo independente
+
+**Tags em linha**
+- Não iniciam uma nova linha e ocupam apenas a largura necessária para o seu conteúdo, permitindo que outros elementos em linha fiquem ao seu lado na mesma linha.
+- Exemplos: span, a, img, strng, em, br
+
+---
+
+## 🧱 Hierarquia de títulos
+- `<h1>` até `<h6>`
+
+---
+
+## ✍️ Formatação de texto
+- **Negrito:** `<strong></strong>`
+- *Itálico:* `<em></em>`
+- Marca-texto: `<mark></mark>`
+- Texto pequeno: `<small></small>`
+- Texto deletado: `<del></del>`
+- Texto inserido: `<ins></ins>`
+- Texto sobrescrito: `<sup></sup>`
+- Texto subscrito: `<sub></sub>`
+
+---
+
+## 💻 Código e pré-formatação
+- Trechos de código: `<code></code>`
+- Pré-formatação: `<pre></pre>`
+
+---
+
+## 💬 Citações
+- Citações curtas: `<q></q>`
+- Citações longas:
+```html
+<blockquote cite="url_da_fonte">
+  Texto da citação
+</blockquote>
+```
+
+---
+
+## 🔤 Abreviações
+```html
+<abbr title="texto por extenso">Texto</abbr>
+```
+
+---
+
+## 🔁 Direção do texto
+- `rtl` → right to left  
+- `ltr` → left to right  
+
+```html
+<bdo dir="rtl">Texto RTL</bdo>
+<bdo dir="ltr">Texto LTR</bdo>
+```
+
+---
+
+## 📋 Listas
+
+### Lista ordenada
+```html
+<ol>
+  <li>Item</li>
+</ol>
+```
+
+### Lista não ordenada
+```html
+<ul>
+  <li>Item</li>
+</ul>
+```
+
+### Listas mistas
+```html
+<ol>
+  <li>
+    Item
+    <ul>
+      <li>Sub item</li>
+    </ul>
+  </li>
+</ol>
+```
+
+---
+
+## 🆔 Id e Classes
+- `id` → identificador único
+- `class` → reutilizável em vários elementos
+
+---
+
+## ⚓Âncoras
+```html
+<a href="#ancora">
+  Ancoragem de links-
+</a>
+
+<div id="ancora"></div>++
+```
+
+- Usamos âncoras para navegar de form mais rápida entre seções do nosso próprio site
+- **Atributo `href`** → 
+- **Atributo `id`** → identificador único
+---
+
+## 🔗 Links
+```html
+<a href="https://site.com.br" target="" rel="">
+  site.com.br
+</a>
+```
+
+### Atributo `target`
+- `_blank` → abre em nova aba
+- `_self` → abre na mesma aba (padrão)
+- `_top` → quebra frames e abre na janela completa
+- `_parent` → semelhante ao `_top`, referenciando a janela pai
+
+### Atributo `rel`
+- `next` → próxima parte de uma sequência
+- `prev` → parte anterior de uma sequência
+- `author` → link para o autor do conteúdo
+- `external` → site externo ao domínio atual
+- `noopener noreferrer` → segurança e privacidade
+- `nofollow` → link não endossado, não somos os responsável pelo conteúdo da página
+### Atributo `download`
+```html
+<a href="arquivo.pdf" download="arquivo.pdf" type="application/pdf">
+  Baixar PDF
+</a>
+```
+
+**Exemplos de `type`:**
+- application/pdf
+- application/zip
+- text/html
+- text/css
+- text/javascript
+- video/mp4
+- audio/mpeg
+- font/ttf
+- image/jpeg
+- image/png
+
+---
+
+## 🖼️ Imagens flexíveis
+```html
+<picture>
+  <source media="(max-width: 425px)" srcset="foto-pequena.png">
+  <source media="(max-width: 668px)" srcset="foto-media.png">
+  <img src="foto-grande.png" alt="Descrição">
+</picture>
+```
+
+### Atributos importantes
+- `type` → tipo do arquivo
+- `srcset` → imagem carregada conforme o tamanho da tela
+- `media` → condição de tamanho máximo da tela
+
+📌 **Obs.:** Os `<source>` devem seguir ordem crescente de tamanho.
+
+---
+
+## 🔊 Áudios
+```html
+<audio preload="metadata" controls autoplay loop>
+  <source src="meu-audio.mp3" type="audio/mpeg">
+  <source src="meu-audio.ogg" type="audio/ogg">
+  <source src="meu-audio.wav" type="audio/wav">
+  <p>
+    Seu navegador não suporta o áudio.
+    <a href="meu-audio.mp3" download="audio.mp3" type="audio/mpeg">
+      Baixar áudio
+    </a>
+  </p>
+</audio>
+```
+
+### Atributos principais
+- `controls` → exibe controles
+- `autoplay` → inicia automaticamente
+- `loop` → repete o áudio
+- `preload="auto"` → o arquivo não deve ser pré-carregado
+- `preload="metadata"` → carrega apenas informações básicas
+- `preload="none"` → sugere que o navegador baixe o arquivo inteiro ao carregar a página, ideal para áudios que serão reproduzidos imediatamente
+
+### Compatibilidade (principais)
+- Edge → `.mp4`, `.m4v`
+- Safari → `.mp4`, `.m4v`
+- Chrome → `.mp4`, `.m4v`, `.webm`, `.ogv`
+- Firefox → `.webm`, `.ogv`
+- Opera → `.webm`, `.ogv`
+
+### source
+- Permite informar vários formatos de áudio e o navegador escolhe o primeiro compatível 
+
+### Conteúdo alternativo 
+- Exibido se o navegador não suportar áudio, pode conter um link para download
+
+---
+
+## 🎥 Vídeos
+```html
+<video width="400" poster="thumb.jpg" controls autoplay loop>
+  <source src="meu-video.mp4" type="video/mp4">
+  <source src="meu-video.ogv" type="video/ogg">
+  <source src="meu-video.webm" type="video/webm">
+  <p>
+    Seu navegador não suporta o vídeo.
+    <a href="meu-video.mp4" download="video.mp4" type="video/mp4">
+      Baixar vídeo
+    </a>
+  </p>
+</video>
+```
+
+### Atributos principais
+- `controls` → exibe controles
+- `autoplay` → inicia automaticamente
+- `loop` → repete o áudio
+- `width` → define a largura do vídeo
+- `poster` → uma imagem de capa que é exibida antes do vídeo carregar, enquanto ele é baixado ou até que o usuário clique no play
+
+### source
+- Permite informar vários formatos de vídeos e o navegador escolhe o primeiro compatível 
+
+### Conteúdo alternativo 
+- Exibido se o navegador não suportar vídeo, pode conter um link para download
+
+---
+
+## 🧩 Frames (`iframe`)
+```html
+<iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/4xnsmyI5KMQ"
+  title="YouTube video player"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen>
+</iframe>
+```
+### Atributos principais
+- `src` → endereço do conteúdo que será incorporado 
+- `width` e `height` → definem o tamanho do frame 
+- `title` → descrição do conteúdo (acessibilidade) 
+- `allowfullscreen` → permite visualizar em tela cheia 
+- `allow` → atributos de permissão que controlam o que o conteúdo incorporado pode fazer
+- `referrerpolicy`→ controla o envio de informações de origem 
+
+### Uso comum
+- Vídeos do YouTube
+- Mapas
+- Documentos externos
+- Conteúdos de outros sites
