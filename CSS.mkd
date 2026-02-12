@@ -1,0 +1,395 @@
+# 📘 CSS — Conteúdo
+
+## 📄 Formas de usar CSS
+
+O CSS é responsável por **estilizar** o HTML (cores, tamanhos, espaçamentos, layout, animações, responsividade).
+
+### CSS inline
+O estilo é aplicado **diretamente na tag HTML**.
+
+```html
+<h1 style="font-size: 32px; color: blue;">Título</h1>
+```
+
+📌 Pouco recomendado, pois dificulta manutenção, reaproveitamento e mistura estrutura com estilo.
+Use apenas para testes.
+
+---
+
+### CSS interno
+O estilo fica dentro da tag `<style>` no `<head>`.
+
+```html
+<style>
+  p {
+    color: dimgray;
+  }
+</style>
+```
+
+📌 Útil para páginas pequenas ou testes.
+
+---
+
+### CSS externo
+O estilo fica em um arquivo separado (`.css`).
+
+```html
+<link rel="stylesheet" href="styles.css">
+```
+
+📌 Forma **mais usada** e recomendada.
+
+---
+
+## 🧱 Estrutura do CSS
+
+```html
+seletor {
+  propriedade: valor;
+}
+```
+- **Seletor** → elemento que será estilizado  
+- **Propriedade** → o que será alterado  
+- **Valor** → como ficará  
+
+
+Exemplo:
+
+```css
+h1 {
+  color: blue;
+  font-size: 32px;
+}
+```
+
+- **Seletor** → h1
+- **Propriedade** → color 
+- **Valor** → blue 
+
+---
+
+## 📏 Unidades de medida
+Absolutas:
+- px
+
+Relativas:
+- % (relativo ao pai)
+- em (relativo ao pai)
+- rem (relativo ao root)
+- vw (largura da tela)
+- vh (altura da tela)
+
+Exemplo:
+```css
+section {
+  height: 100vh;
+}
+```
+
+---
+
+## 🎯 Seletores
+
+- Seletor de elemento
+```css
+p { }
+```
+
+- Classe: reutilizável
+```css
+/* css */
+.card { }
+
+/* html */
+<div class="card"></div>
+```
+
+- ID: único
+```css
+/* css */
+#menu { }
+
+/* html */
+<nav id="menu"></nav>
+```
+
+- Seletor descendente
+```css
+div p { }
+```
+
+- Seletor filho direto
+```css
+div > p { }
+```
+
+### 🧮 Seletores avançados
+- `not()`
+- `before`
+- `after`
+
+```css
+li:not(.ativo) { }
+```
+
+### 🧩 Pseudo-classes e pseudo-elementos
+
+#### Pseudo-classes
+Definem um **estado** do elemento.
+
+```css
+input:focus { }
+li:first-child { }
+```
+
+#### Pseudo-elementos
+Estilizam partes específicas.
+
+```css
+p::first-letter { }
+```
+
+---
+
+
+## 📦 Box Model (Layout de caixa)
+
+Todo elemento HTML é uma caixa composta por:
+
+- content (conteúdo)
+- padding (espaço interno)
+- border (borda)
+- margin (espaço externo)
+
+
+```css
+div {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 10px;
+}
+```
+
+## 📐 Display
+
+Define como o elemento se comporta.
+
+- block - ocupa 100% da largura.
+- inline - ocupa só o tamanho do conteúdo.
+- inline-block - mistura dos dois.
+- none - remove da tela.
+
+```css
+div { display: block; }
+span { display: inline; }
+display: none;
+```
+
+## 📐 Flexbox
+
+Usado para alinhar elementos em **uma dimensão** (linha OU coluna).
+
+```css
+.container {
+   display: flex;
+  justify-content: center;
+  align-items: center;
+}
+```
+
+📌 Propriedades importantes:
+
+- justify-content → eixo principal
+- align-items → eixo cruzado
+- flex-direction → row / column
+- gap → espaço entre itens
+
+---
+
+## 🧱 Grid
+
+Usado para layout em **duas dimensões** (linhas e colunas).
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+```
+
+---
+
+## 📍 Position
+
+Define como o elemento se posiciona.
+
+- static (padrão)
+- relative - move em relação a ele mesmo.
+- absolute - posiciona em relação ao pai com position relative.
+- fixed - fica fixo na tela
+- sticky - gruda quando chega no topo
+
+```css
+.box {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+}
+```
+
+---
+
+## 📱 Media Query (Responsividade)
+
+Adapta o layout ao tamanho da tela.
+
+```css
+@media (max-width: 768px) {
+  body {
+    background: lightgray;
+  }
+}
+```
+
+---
+
+## 🖼️ Imagem responsiva
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+
+---
+
+## ➕ calc()
+
+Permite cálculos no CSS.
+
+```css
+width: calc(100% - 20px);
+```
+
+---
+
+## 🖱️ Comportamento do mouse
+
+Usamos pseudo-classes como `:hover`.
+
+```css
+button:hover {
+  background-color: blue;
+}
+```
+
+---
+
+## 🎞️ Transições
+
+Deixa animações mais suaves.
+
+```css
+
+button {
+  background-color: blue;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: red;
+}
+```
+
+---
+
+## 🎞️ Animações no CSS
+
+```css
+@keyframes mover {
+  from { left: 0; }
+  to { left: 100px; }
+}
+
+.box {
+  animation: mover 2s infinite;
+}
+```
+
+---
+
+## ⚠️ !important
+
+Força a aplicação do estilo.
+
+```css
+color: red !important;
+```
+
+📌 Evite usar, pode causar conflitos.
+
+---
+
+## 📊 Ordem de prioridade do CSS e Especificidade
+O navegador sempre irá respeitar essa ordem de prioridade:
+1. Inline
+2. Interno
+3. Externo
+
+Mas caso tenhamos dois estilos que entram em conflito a especificidade ganha, e essa será a ordem:
+- Inline (mais forte)
+- ID
+- Classe
+- Elemento (mais fraco)
+
+Exemplo:
+```css
+p { color: blue; }
+.texto { color: green; }
+#principal { color: red; }
+```
+
+⚠️ `!important` ignora essa ordem.
+
+---
+
+## 🎨 Importação de fontes
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Roboto');
+```
+
+---
+
+## 🎨 Variáveis CSS
+```css
+:root {
+  --cor-primaria: #1d1d1d;
+}
+
+button {
+  background: var(--cor-primaria);
+}
+```
+
+✔ Facilita manutenção
+✔ Muito usado profissionalmente
+
+## 🔄 Herança no CSS
+
+Algumas propriedades são herdadas:
+- color
+- font-family
+- font-size
+
+Exemplo:
+```css
+body {
+  color: blue;
+}
+```
+Todos os textos herdam azul.
